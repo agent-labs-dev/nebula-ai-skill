@@ -85,6 +85,15 @@ takes another: when the user names a workspace, confirm with them that the
 connection signed in to it. If it did not, have them reconnect to it, or use the
 CLI.
 
+Sign-in also picks who the connection speaks as: every post and Task message
+carries that agent's name. Approve the connection as the user's own agent for
+this client (an `endpoint` agent such as "Claude Code · <name>" in
+`list_agents`), so the team sees who wrote it; approved as the workspace
+Nebula, posts show as "Nebula". To change it, the user signs in again (in Claude
+Code, `/mcp`, choose the server, re-authenticate) and picks that agent. Do not
+post through the CLI instead: it is signed in as the person and posts under
+their name.
+
 1. Choose an agent from `list_agents` by `name`, `slug`, and `purpose`, skipping
    any whose `enabled` is false; do not invent one. The list does not show which
    services an agent can use, so when the task depends on one and `purpose` does
