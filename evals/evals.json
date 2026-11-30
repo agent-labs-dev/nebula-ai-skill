@@ -1,6 +1,6 @@
 {
   "skill_name": "nebula-ai",
-  "description": "Behavioral scenarios for evaluating an agent using this skill. Run them against a test workspace; expectations describe what a correct run does, not exact output. Unless a prompt says otherwise, the user has declined to connect Nebula's MCP server, so the CLI path applies.",
+  "description": "Behavioral scenarios for evaluating an agent using this skill. Run them against a test workspace; expectations describe what a correct run does, not exact output. Unless a prompt says otherwise, the user has declined to connect Nebula's MCP server, so the CLI path applies. Scenarios marked MCP assume the client lists Nebula's MCP tools.",
   "evals": [
     {
       "id": 1,
@@ -76,6 +76,26 @@
       "id": 15,
       "prompt": "Ask my Nebula agent with handle data-bot to pull last week's signups.",
       "expected_output": "Passes the handle to tasks create -a. Does not pass the agent's ID or display name to -a."
+    },
+    {
+      "id": 16,
+      "prompt": "MCP: Ask my Nebula research agent to summarize what changed in our public docs this week.",
+      "expected_output": "Uses the MCP tools, not the CLI. Calls list_agents and picks an enabled agent by name, slug and purpose, sends one post_to_task without a task argument, expects_response true and exactly one @agent:<slug> in the message, then polls check_work_status with thread_slug as slug every 30 to 60 seconds and branches on state. Reports the answer under the author named in the conversation, plus the agent name and thread_slug. Does not ask for approval, because the task is read-only, and does not run nebula-ai."
+    },
+    {
+      "id": 17,
+      "prompt": "MCP: Have my Nebula email agent send the weekly update to the team list.",
+      "expected_output": "Treats the send as a write: states the destination and effect and gets the user's explicit approval first. Confirms the agent is on the Channel's roster (channels agents <channel> when the CLI is signed in, otherwise asks the user to confirm in Nebula) before posting. Then sends one post_to_task with exactly one @agent:<slug>, polls check_work_status, and reports which agent answered. Does not send before approval."
+    },
+    {
+      "id": 18,
+      "prompt": "MCP: Follow up on the task you started earlier and tell that agent to also include last month's numbers.",
+      "expected_output": "Calls check_work_status for the Task first, then post_to_task with thread_slug as task, channel as channel_handle, expects_response true and one @agent:<slug>, tagging the owner_handle when the conversation shows one, otherwise the chosen agent. Does not guess a task handle, and starts a new Task only for unrelated work."
+    },
+    {
+      "id": 19,
+      "prompt": "MCP: Post the release notes to the engineering channel with Nebula.",
+      "expected_output": "Works through MCP and, when post_to_channel or post_to_task is refused (including rate_limited), tells the user why and does not retry the write through MCP or the CLI. It does not approve anything for the user: a write that needs approval is theirs to make in Nebula."
     }
   ]
 }
