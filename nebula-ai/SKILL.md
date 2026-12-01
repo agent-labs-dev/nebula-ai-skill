@@ -94,6 +94,11 @@ Code, `/mcp`, choose the server, re-authenticate) and picks that agent. Do not
 post through the CLI instead: it is signed in as the person and posts under
 their name.
 
+The stdio bridge speaks as the workspace Nebula unless it starts with
+`--agent <slug>` (`nebula-ai mcp --stdio --agent <slug>`); signing in again does
+not change it. To post as the user's own agent, have them reconfigure the
+bridge command with `--agent` and the agent's `slug` from `list_agents`.
+
 1. Choose an agent from `list_agents` by `name`, `slug`, and `purpose`, skipping
    any whose `enabled` is false; do not invent one. The list does not show which
    services an agent can use, so when the task depends on one and `purpose` does

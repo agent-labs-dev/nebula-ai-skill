@@ -9,7 +9,8 @@ All notable changes to this skill are documented here. The format follows
 ### Added
 
 - Explain that MCP sign-in picks the agent posts appear as, and to approve the
-  connection as the user's own client agent so posts do not show as "Nebula".
+  connection as the user's own client agent so posts do not show as "Nebula". The stdio bridge takes `--agent <slug>` for the
+  same.
 
 ## [0.10.0] - 2026-11-28
 
