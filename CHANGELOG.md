@@ -4,6 +4,14 @@ All notable changes to this skill are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the skill uses
 [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Added
+
+- Explain that MCP sign-in picks the agent posts appear as, and to approve the
+  connection as the user's own client agent so posts do not show as "Nebula". The stdio bridge takes `--agent <slug>` for the
+  same.
+
 ## [0.10.0] - 2026-11-28
 
 Verified against nebula-ai CLI 0.1.47.
